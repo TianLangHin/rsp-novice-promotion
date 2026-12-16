@@ -69,3 +69,26 @@ TEST(ListTest, PushFrontFiveItemsAndIterate) {
         values.pop_back();
     }
 }
+
+TEST(ListTest, IterationBackAndForth) {
+    std::vector<int> values {2, 4, 3, 1, 5};
+    std::vector<int> reversed_values {5, 1, 3, 4, 2};
+
+    rsp::LinkedList<int> list {};
+    for (int value : values) {
+        list.push_back(value);
+    }
+
+    std::vector<int> forwards {};
+    for (auto it = list.begin(); it != list.end(); ++it) {
+        forwards.push_back(*it);
+    }
+
+    std::vector<int> backwards {};
+    for (auto it = list.rbegin(); it != list.rend(); --it) {
+        backwards.push_back(*it);
+    }
+
+    EXPECT_EQ(values, forwards);
+    EXPECT_EQ(reversed_values, backwards);
+}
