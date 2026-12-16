@@ -108,7 +108,18 @@ public:
         return Iterator(front_.get());
     }
 
+    // Does not support `std::prev`.
     Iterator end() {
+        return Iterator(nullptr);
+    }
+
+    // Supports reverse iteration, but only via `--` instead of `++`.
+    Iterator rbegin() {
+        return Iterator(back_);
+    }
+
+    // Does not support `std::prev`.
+    Iterator rend() {
         return Iterator(nullptr);
     }
 };
