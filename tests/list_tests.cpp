@@ -112,6 +112,8 @@ TEST(ListTest, RemoveElementFromStart) {
     }
     EXPECT_EQ(new_values, values);
     EXPECT_EQ(list.size(), values.size());
+    EXPECT_EQ(values.front(), list.front());
+    EXPECT_EQ(values.back(), list.back());
 }
 
 TEST(ListTest, RemoveElementFromEnd) {
@@ -133,6 +135,8 @@ TEST(ListTest, RemoveElementFromEnd) {
     }
     EXPECT_EQ(new_values, values);
     EXPECT_EQ(list.size(), values.size());
+    EXPECT_EQ(values.front(), list.front());
+    EXPECT_EQ(values.back(), list.back());
 }
 
 TEST(ListTest, RemoveElementsFromMiddle) {
@@ -154,6 +158,8 @@ TEST(ListTest, RemoveElementsFromMiddle) {
     }
     EXPECT_EQ(new_values, values);
     EXPECT_EQ(list.size(), values.size());
+    EXPECT_EQ(values.front(), list.front());
+    EXPECT_EQ(values.back(), list.back());
 }
 
 TEST(ListTest, RemoveConsecutiveElements) {
@@ -175,6 +181,8 @@ TEST(ListTest, RemoveConsecutiveElements) {
     }
     EXPECT_EQ(new_values, values);
     EXPECT_EQ(list.size(), values.size());
+    EXPECT_EQ(values.front(), list.front());
+    EXPECT_EQ(values.back(), list.back());
 }
 
 TEST(ListTest, RemoveFromVariousPlaces) {
@@ -196,6 +204,8 @@ TEST(ListTest, RemoveFromVariousPlaces) {
     }
     EXPECT_EQ(new_values, values);
     EXPECT_EQ(list.size(), values.size());
+    EXPECT_EQ(values.front(), list.front());
+    EXPECT_EQ(values.back(), list.back());
 }
 
 TEST(ListTest, RemoveIfTesting) {
@@ -211,4 +221,6 @@ TEST(ListTest, RemoveIfTesting) {
     list.remove_if([](auto x) { return x % 2 == 1; });
 
     EXPECT_EQ(list.size(), values.size());
+    EXPECT_EQ(values.front(), list.front());
+    EXPECT_EQ(values.back(), list.back());
 }
