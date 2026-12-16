@@ -1,12 +1,109 @@
 #ifndef LIST_HPP
 #define LIST_HPP
 
+#include <cstddef>
+#include <iterator>
+#include <memory>
+
 namespace rsp {
 
 template <typename T>
-T list(T a) {
-    return --a;
-}
+class LinkedList {
+private:
+    struct ListNode {
+        T item;
+        std::unique_ptr<ListNode> next;
+        ListNode* prev;
+    };
+
+    std::unique_ptr<ListNode> front_ = nullptr;
+    ListNode* back_ = nullptr;
+    std::size_t size_ = 0;
+
+public:
+    struct Iterator {
+        ListNode* ptr;
+
+        using iterator_category = std::bidirectional_iterator_tag;
+        using iterator_concept  = std::bidirectional_iterator_tag;
+        using difference_type = std::ptrdiff_t;
+        using value_type = T;
+
+        T operator*() const {
+            return ptr->item;
+        }
+
+        Iterator& operator++() {
+            ptr = (ptr->next).get();
+            return *this;
+        }
+
+        Iterator operator++(T) {
+            auto tmp = *this;
+            ++*this;
+            return tmp;
+        }
+
+        Iterator& operator--() {
+            ptr = ptr->prev;
+            return *this;
+        }
+
+        Iterator operator--(T) {
+            auto tmp = *this;
+            --*this;
+            return tmp;
+        }
+
+        bool operator==(const Iterator& other) const {
+            return this->ptr == other.ptr;
+        }
+    };
+
+    LinkedList(): front_(nullptr), back_(nullptr), size_(0) {}
+
+    void push_front(const T& item) {
+        if (front_ == nullptr) {
+            front_ = std::make_unique<ListNode>(item, nullptr, nullptr);
+            back_ = front_.get();
+        } else {
+            front_ = std::make_unique<ListNode>(item, std::move(front_), nullptr);
+            front_->next->prev = front_.get();
+        }
+        ++size_;
+    }
+
+    void push_front(T&& item) {
+        push_front(static_cast<const T&>(item));
+    }
+
+    void push_back(const T& item) {
+        if (front_ == nullptr) {
+            front_ = std::make_unique<ListNode>(item, nullptr, nullptr);
+            back_ = front_.get();
+        } else {
+            back_->next = std::make_unique<ListNode>(item, nullptr, back_);
+            back_ = (back_->next).get();
+        }
+        ++size_;
+    }
+
+    void push_back(T&& item) {
+        push_back(static_cast<const T&>(item));
+    }
+
+    T& front() {
+        return front_->item;
+    }
+
+    T& back() {
+        return back_->item;
+    }
+
+    std::size_t size() {
+        return size_;
+    }
+};
 
 }
 
