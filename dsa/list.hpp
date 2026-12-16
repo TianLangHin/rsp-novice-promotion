@@ -107,6 +107,7 @@ public:
 
                 if (next_node != nullptr) {
                     next_node->prev = node->prev;
+                    back_ = prev_node;
                 }
                 if (prev_node == nullptr) {
                     front_ = std::move(node->next);
@@ -117,6 +118,7 @@ public:
                 }
                 --size_;
             } else {
+                back_ = node;
                 node = node->next == nullptr ? nullptr : (node->next).get();
             }
         }
@@ -141,6 +143,7 @@ public:
 
                 if (next_node != nullptr) {
                     next_node->prev = node->prev;
+                    back_ = prev_node;
                 }
                 if (prev_node == nullptr) {
                     front_ = std::move(node->next);
@@ -151,6 +154,7 @@ public:
                 }
                 --size_;
             } else {
+                back_ = node;
                 node = node->next == nullptr ? nullptr : (node->next).get();
             }
         }
