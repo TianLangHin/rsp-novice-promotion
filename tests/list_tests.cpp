@@ -234,3 +234,25 @@ TEST(ListTest, InitialiserList) {
 
     EXPECT_EQ(true_values, transferred_values);
 }
+
+TEST(ListTest, ContainsTrueAndFalse) {
+    rsp::LinkedList<int> list {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9};
+    for (int i = 0; i <= 9; ++i) {
+        EXPECT_EQ(list.contains(i), i != 0 && i != 7);
+    }
+}
+
+TEST(ListTest, LinkedListReversal) {
+    rsp::LinkedList<int> list {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9};
+
+    std::vector<int> values {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9};
+    std::reverse(values.begin(), values.end());
+
+    list.reverse();
+
+    int i = 0;
+    for (int element : list) {
+        EXPECT_EQ(element, values[i++]);
+    }
+    EXPECT_EQ(i, values.size());
+}
