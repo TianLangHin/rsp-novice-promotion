@@ -1,5 +1,7 @@
 #include <gtest/gtest.h>
 
+#include <vector>
+
 #include "list.hpp"
 
 TEST(ListTest, OneItemPushBack) {
@@ -38,4 +40,32 @@ TEST(ListTest, PushBackThenFront) {
     EXPECT_EQ(list.front(), e2);
     EXPECT_EQ(list.back(), e1);
     EXPECT_EQ(list.size(), 2);
+}
+
+TEST(ListTest, PushBackFiveItemsAndIterate) {
+    std::vector<int> values {2, 4, 3, 1, 5};
+    rsp::LinkedList<int> list {};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), 5);
+
+    std::size_t index = 0;
+    for (int element : list) {
+        EXPECT_EQ(element, values[index++]);
+    }
+}
+
+TEST(ListTest, PushFrontFiveItemsAndIterate) {
+    std::vector<int> values {2, 4, 3, 1, 5};
+    rsp::LinkedList<int> list {};
+    for (int value : values) {
+        list.push_front(value);
+    }
+    EXPECT_EQ(list.size(), 5);
+
+    for (int element : list) {
+        EXPECT_EQ(element, values.back());
+        values.pop_back();
+    }
 }

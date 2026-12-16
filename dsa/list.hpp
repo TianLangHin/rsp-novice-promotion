@@ -103,6 +103,14 @@ public:
     std::size_t size() {
         return size_;
     }
+
+    Iterator begin() {
+        return Iterator(front_.get());
+    }
+
+    Iterator end() {
+        return Iterator(nullptr);
+    }
 };
 
 }
