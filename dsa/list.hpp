@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <functional>
+#include <initializer_list>
 #include <iterator>
 #include <memory>
 
@@ -62,6 +63,12 @@ public:
     };
 
     LinkedList(): front_(nullptr), back_(nullptr), size_(0) {}
+
+    LinkedList(std::initializer_list<T> l) {
+        for (const T element : l) {
+            push_back(element);
+        }
+    }
 
     void push_front(const T& item) {
         if (front_ == nullptr) {

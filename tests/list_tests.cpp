@@ -224,3 +224,13 @@ TEST(ListTest, RemoveIfTesting) {
     EXPECT_EQ(values.front(), list.front());
     EXPECT_EQ(values.back(), list.back());
 }
+
+TEST(ListTest, InitialiserList) {
+    rsp::LinkedList<int> list {1, 2, 3, 4, 5};
+    EXPECT_EQ(list.size(), 5);
+
+    std::vector<int> true_values {1, 2, 3, 4, 5};
+    std::vector<int> transferred_values(list.begin(), list.end());
+
+    EXPECT_EQ(true_values, transferred_values);
+}
