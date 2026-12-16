@@ -92,3 +92,123 @@ TEST(ListTest, IterationBackAndForth) {
     EXPECT_EQ(values, forwards);
     EXPECT_EQ(reversed_values, backwards);
 }
+
+TEST(ListTest, RemoveElementFromStart) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {3, 1, 4, 1, 5, 9};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    int item = 3;
+    std::erase(values, item);
+    list.remove(item);
+
+    std::vector<int> new_values {};
+    for (int element : list) {
+        new_values.push_back(element);
+    }
+    EXPECT_EQ(new_values, values);
+    EXPECT_EQ(list.size(), values.size());
+}
+
+TEST(ListTest, RemoveElementFromEnd) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {3, 1, 4, 1, 5, 9};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    int item = 9;
+    std::erase(values, item);
+    list.remove(item);
+
+    std::vector<int> new_values {};
+    for (int element : list) {
+        new_values.push_back(element);
+    }
+    EXPECT_EQ(new_values, values);
+    EXPECT_EQ(list.size(), values.size());
+}
+
+TEST(ListTest, RemoveElementsFromMiddle) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {3, 1, 4, 1, 5, 9};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    int item = 1;
+    std::erase(values, item);
+    list.remove(item);
+
+    std::vector<int> new_values {};
+    for (int element : list) {
+        new_values.push_back(element);
+    }
+    EXPECT_EQ(new_values, values);
+    EXPECT_EQ(list.size(), values.size());
+}
+
+TEST(ListTest, RemoveConsecutiveElements) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {2, 6, 4, 3, 3, 8, 3, 2, 7, 9};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    int item = 3;
+    std::erase(values, item);
+    list.remove(item);
+
+    std::vector<int> new_values {};
+    for (int element : list) {
+        new_values.push_back(element);
+    }
+    EXPECT_EQ(new_values, values);
+    EXPECT_EQ(list.size(), values.size());
+}
+
+TEST(ListTest, RemoveFromVariousPlaces) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {4, 1, 2, 3, 4, 4, 5, 4, 6, 7, 4};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    int item = 4;
+    std::erase(values, item);
+    list.remove(item);
+
+    std::vector<int> new_values {};
+    for (int element : list) {
+        new_values.push_back(element);
+    }
+    EXPECT_EQ(new_values, values);
+    EXPECT_EQ(list.size(), values.size());
+}
+
+TEST(ListTest, RemoveIfTesting) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    std::erase_if(values, [](int x) { return x % 2 == 1; });
+    list.remove_if([](auto x) { return x % 2 == 1; });
+
+    EXPECT_EQ(list.size(), values.size());
+}
