@@ -167,6 +167,40 @@ public:
         }
     }
 
+    bool contains(T item) {
+        if (front_ == nullptr) {
+            return false;
+        }
+        ListNode* node = front_.get();
+        while (node->item != item && node->next != nullptr) {
+            node = node->next.get();
+        }
+        return node->item == item;
+    }
+
+    void reverse() {
+        // No-op if empty.
+        if (front_ == nullptr) {
+            return;
+        }
+        back_ = front_.get();
+        // Keep track of the previous (which will become the next).
+        std::unique_ptr<ListNode> prev = nullptr;
+        while (front_ != nullptr) {
+            // Move ownership of `next` out to prepare for updates and the next iteration.
+            std::unique_ptr<ListNode> next = std::move(front_->next);
+            // Update `.next` of the current `front_` node.
+            front_->next = std::move(prev);
+            // Update `.prev` of the current `front_` node.
+            front_->prev = next == nullptr ? nullptr : next.get();
+            // Advance to the next iteration.
+            prev = std::move(front_);
+            front_ = std::move(next);
+        }
+        // `front_` points to a nullptr at the end, so we move back (to the first valid value).
+        front_ = std::move(prev);
+    }
+
     T& front() {
         return front_->item;
     }
