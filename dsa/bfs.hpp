@@ -5,11 +5,6 @@
 
 namespace rsp {
 
-template <typename T>
-T bfs(T a, T b) {
-    return rsp::graph<T>(a) + b;
-}
-
 }
 
 #endif

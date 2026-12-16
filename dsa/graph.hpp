@@ -3,11 +3,6 @@
 
 namespace rsp {
 
-template <typename T>
-T graph(T a) {
-    return ++a;
-}
-
 }
 
 #endif
