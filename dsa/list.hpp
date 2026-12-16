@@ -2,6 +2,7 @@
 #define LIST_HPP
 
 #include <cstddef>
+#include <functional>
 #include <iterator>
 #include <memory>
 
@@ -90,6 +91,69 @@ public:
 
     void push_back(T&& item) {
         push_back(static_cast<const T&>(item));
+    }
+
+    void remove(const T& item) {
+        if (front_ == nullptr) {
+            return;
+        }
+
+        ListNode* node = front_.get();
+        while (node != nullptr) {
+            if (node->item == item) {
+                // Save these to prevent use-after-free.
+                ListNode* next_node = node->next.get();
+                ListNode* prev_node = node->prev;
+
+                if (next_node != nullptr) {
+                    next_node->prev = node->prev;
+                }
+                if (prev_node == nullptr) {
+                    front_ = std::move(node->next);
+                    node = front_.get();
+                } else {
+                    prev_node->next = std::move(node->next);
+                    node = prev_node->next == nullptr ? nullptr : (prev_node->next).get();
+                }
+                --size_;
+            } else {
+                node = node->next == nullptr ? nullptr : (node->next).get();
+            }
+        }
+    }
+
+    void remove(T&& item) {
+        remove(static_cast<const T&>(item));
+    }
+
+    template <class Pred>
+    void remove_if(Pred pred) {
+        if (front_ == nullptr) {
+            return;
+        }
+
+        ListNode* node = front_.get();
+        while (node != nullptr) {
+            if (pred(node->item)) {
+                // Save these to prevent use-after-free.
+                ListNode* next_node = node->next.get();
+                ListNode* prev_node = node->prev;
+
+                if (next_node != nullptr) {
+                    next_node->prev = node->prev;
+                }
+                if (prev_node == nullptr) {
+                    front_ = std::move(node->next);
+                    node = front_.get();
+                } else {
+                    prev_node->next = std::move(node->next);
+                    node = prev_node->next == nullptr ? nullptr : (prev_node->next).get();
+                }
+                --size_;
+            } else {
+                node = node->next == nullptr ? nullptr : (node->next).get();
+            }
+        }
     }
 
     T& front() {
