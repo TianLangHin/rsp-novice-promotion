@@ -19,16 +19,11 @@ private:
     std::vector<std::vector<std::pair<std::size_t, int>>> adj;
     bool directed_;
 
-    std::size_t key_to_index(T name) {
-        if (vertex_indices.contains(name)) {
-            return vertex_indices[name];
-        } else {
-            std::size_t new_id = vertex_indices.size();
-            vertex_names.push_back(name);
-            adj.push_back({});
-            vertex_indices[name] = new_id;
-            return new_id;
+    std::size_t key_to_index(T v) {
+        if (!vertex_indices.contains(v)) {
+            add_vertex(v);
         }
+        return vertex_indices[v];
     }
 
 public:
@@ -38,6 +33,9 @@ public:
     Graph(bool d, std::initializer_list<std::pair<T, std::vector<T>>> list): directed_(d) {
         for (const std::pair<T, std::vector<T>>& element : list) {
             auto [u, edges] = element;
+            if (edges.empty()) {
+                add_vertex(u);
+            }
             for (T v : edges) {
                 add_edge_unweighted(u, v);
             }
@@ -48,6 +46,9 @@ public:
     Graph(bool d, std::initializer_list<std::pair<T, std::vector<std::pair<T, int>>>> list): directed_(d) {
         for (const std::pair<T, std::vector<std::pair<T, int>>>& element : list) {
             auto [u, edges] = element;
+            if (edges.empty()) {
+                add_vertex(u);
+            }
             for (auto [v, weight] : edges) {
                 add_edge_weighted(u, v, weight);
             }
@@ -82,7 +83,9 @@ public:
     }
 
     void add_vertex(T v) {
-        std::ignore = key_to_index(v);
+        vertex_indices[v] = vertex_indices.size();
+        vertex_names.push_back(v);
+        adj.push_back({});
     }
 
     void remove_vertex(T v) {

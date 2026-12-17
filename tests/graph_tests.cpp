@@ -124,3 +124,31 @@ TEST(GraphTest, UndirectedWeightedInit) {
     EXPECT_EQ(true_v, vertices);
     EXPECT_EQ(true_e, edges);
 }
+
+TEST(GraphTest, UnconnectedVertexInit) {
+    rsp::Graph<std::string> g(true, {
+        {"A", std::vector<std::string> {}},
+        {"B", std::vector<std::string> {"C", "D"}},
+        {"C", std::vector<std::string> {"B", "D"}},
+        {"D", std::vector<std::string> {"B", "C"}}
+    });
+
+    std::set<std::string> vertices {};
+    std::set<std::pair<std::string, std::string>> edges {};
+    for (std::string u : g.vertices()) {
+        vertices.insert(u);
+        for (std::string v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<std::string> true_v {"A", "B", "C", "D"};
+    std::set<std::pair<std::string, std::string>> true_e {
+        {"B", "C"}, {"B", "D"},
+        {"C", "B"}, {"C", "D"},
+        {"D", "B"}, {"D", "C"}
+    };
+
+    EXPECT_EQ(true_v, vertices);
+    EXPECT_EQ(true_e, edges);
+}
