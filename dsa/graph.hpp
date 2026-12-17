@@ -95,7 +95,15 @@ public:
         vertex_names.erase(vertex_names.begin() + v_index);
         adj.erase(adj.begin() + v_index);
         for (std::size_t i = v_index; i < vertex_names.size(); ++i) {
-            --vertex_indices[vertex_names[i]];
+            std::size_t new_index = --vertex_indices[vertex_names[i]];
+            std::erase_if(adj[new_index], [](auto& edge) { return edge.first == v_index; });
+        }
+        for (auto& edges : adj) {
+            for (auto& [v, w] : edges) {
+                if (v > v_index) {
+                    --v;
+                }
+            }
         }
     }
 
