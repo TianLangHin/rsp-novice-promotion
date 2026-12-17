@@ -16,7 +16,7 @@ class Graph {
 private:
     std::unordered_map<T, std::size_t> vertex_indices;
     std::vector<T> vertex_names;
-    std::vector<std::vector<std::pair<T, int>>> adj;
+    std::vector<std::vector<std::pair<std::size_t, int>>> adj;
     bool directed_;
 
     std::size_t key_to_index(T name) {
@@ -61,9 +61,9 @@ public:
     void add_edge_weighted(T src, T dst, int weight) {
         std::size_t src_index = key_to_index(src);
         std::size_t dst_index = key_to_index(dst);
-        adj[src_index].push_back(std::pair {dst, weight});
+        adj[src_index].push_back(std::pair {dst_index, weight});
         if (!directed_) {
-            adj[dst_index].push_back(std::pair {src, weight});
+            adj[dst_index].push_back(std::pair {src_index, weight});
         }
     }
 
@@ -72,9 +72,12 @@ public:
     }
 
     void remove_edge(T src, T dst) {
-        std::erase_if(adj[key_to_index(src)], [&](auto& edge) { return edge.first == dst; });
+        std::size_t src_index = key_to_index(src);
+        std::size_t dst_index = key_to_index(dst);
+
+        std::erase_if(adj[src_index], [&](auto& edge) { return edge.first == dst_index; });
         if (!directed_) {
-            std::erase_if(adj[key_to_index(dst)], [&](auto& edge) { return edge.first == src; });
+            std::erase_if(adj[dst_index], [&](auto& edge) { return edge.first == src_index; });
         }
     }
 
@@ -105,7 +108,7 @@ public:
             return {};
         }
         std::vector<T> unweighted_edges = adj[vertex_indices[src]]
-            | std::views::transform([](auto& pair) { return pair.first; })
+            | std::views::transform([&](auto& edge) { return vertex_names[edge.first]; })
             | std::ranges::to<std::vector>();
         return unweighted_edges;
     }
@@ -114,7 +117,13 @@ public:
         if (!vertex_indices.contains(src)) {
             return {};
         }
-        return adj[vertex_indices[src]];
+        std::vector<std::pair<T, int>> weighted_edges = adj[vertex_indices[src]]
+            | std::views::transform([&](auto& edge) {
+                auto [vertex, weight] = edge;
+                return std::pair {vertex_names[edge.first], weight};
+            })
+            | std::ranges::to<std::vector>();
+        return weighted_edges;
     }
 
     bool is_edge(T src, T dst) {
@@ -122,7 +131,9 @@ public:
             return false;
         }
         std::vector<std::pair<T, int>>& edges = adj[vertex_indices[src]];
-        return std::any_of(edges.begin(), edges.end(), [&](auto edge) { return edge.first == dst; });
+        return std::any_of(edges.begin(), edges.end(), [&](auto edge) {
+            return edge.first == vertex_indices[dst];
+        });
     }
 };
 
