@@ -323,3 +323,55 @@ TEST(GraphTest, RemoveLastVertexAndAssociatedEdges) {
     EXPECT_EQ(true_v_after, vertices);
     EXPECT_EQ(true_e_after, edges);
 }
+
+TEST(GraphTest, IsEdgeDirected) {
+    rsp::Graph<char> g(true, {
+        {'a', {'b', 'c'}},
+        {'b', {'c', 'd'}},
+        {'c', {'a', 'd'}},
+        {'d', {'a'}}
+    });
+
+    std::vector<char> vertices {'a', 'b', 'c', 'd'};
+    std::vector<std::vector<bool>> adj_matrix_true {
+        {false, true, true, false},
+        {false, false, true, true},
+        {true, false, false, true},
+        {true, false, false, false}
+    };
+
+    std::vector<std::vector<bool>> adj_matrix(4, std::vector<bool>(4));
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            adj_matrix[i][j] = g.is_edge(vertices[i], vertices[j]);
+        }
+    }
+
+    EXPECT_EQ(adj_matrix_true, adj_matrix);
+}
+
+TEST(GraphTest, IsEdgeUndirected) {
+    rsp::Graph<char> g(false, {
+        {'a', {'b', 'c'}},
+        {'b', {'c', 'd'}},
+        {'c', {'a', 'd'}},
+        {'d', {'a'}}
+    });
+
+    std::vector<char> vertices {'a', 'b', 'c', 'd'};
+    std::vector<std::vector<bool>> adj_matrix_true {
+        {false, true, true, true},
+        {true, false, true, true},
+        {true, true, false, true},
+        {true, true, true, false}
+    };
+
+    std::vector<std::vector<bool>> adj_matrix(4, std::vector<bool>(4));
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            adj_matrix[i][j] = g.is_edge(vertices[i], vertices[j]);
+        }
+    }
+
+    EXPECT_EQ(adj_matrix_true, adj_matrix);
+}
