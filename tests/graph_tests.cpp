@@ -152,3 +152,174 @@ TEST(GraphTest, UnconnectedVertexInit) {
     EXPECT_EQ(true_v, vertices);
     EXPECT_EQ(true_e, edges);
 }
+
+TEST(GraphTest, RemoveFirstVertexAndAssociatedEdges) {
+    rsp::Graph<char> g(false, {
+        {'a', {'b', 'c', 'd', 'e'}},
+        {'b', {'c'}},
+        {'c', {'d', 'e'}},
+        {'d', {'e'}}
+    });
+
+    std::set<char> vertices {};
+    std::set<std::pair<char, char>> edges {};
+
+    for (char u : g.vertices()) {
+        vertices.insert(u);
+        for (char v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<char> true_v_before {'a', 'b', 'c', 'd', 'e'};
+    std::set<std::pair<char, char>> true_e_before {
+        {'a', 'b'}, {'b', 'a'},
+        {'a', 'c'}, {'c', 'a'},
+        {'a', 'd'}, {'d', 'a'},
+        {'a', 'e'}, {'e', 'a'},
+        {'b', 'c'}, {'c', 'b'},
+        {'c', 'd'}, {'d', 'c'},
+        {'c', 'e'}, {'e', 'c'},
+        {'d', 'e'}, {'e', 'd'}
+    };
+
+    EXPECT_EQ(true_v_before, vertices);
+    EXPECT_EQ(true_e_before, edges);
+
+    g.remove_vertex('a');
+
+    vertices.clear();
+    edges.clear();
+
+    for (char u : g.vertices()) {
+        vertices.insert(u);
+        for (char v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<char> true_v_after {'b', 'c', 'd', 'e'};
+    std::set<std::pair<char, char>> true_e_after {
+        {'b', 'c'}, {'c', 'b'},
+        {'c', 'd'}, {'d', 'c'},
+        {'c', 'e'}, {'e', 'c'},
+        {'d', 'e'}, {'e', 'd'}
+    };
+
+    EXPECT_EQ(true_v_after, vertices);
+    EXPECT_EQ(true_e_after, edges);
+}
+
+TEST(GraphTest, RemoveMiddleVertexAndAssociatedEdges) {
+    rsp::Graph<char> g(false, {
+        {'b', {'c'}},
+        {'c', {'d', 'e'}},
+        {'a', {'b', 'c', 'd', 'e'}},
+        {'d', {'e'}}
+    });
+
+    std::set<char> vertices {};
+    std::set<std::pair<char, char>> edges {};
+
+    for (char u : g.vertices()) {
+        vertices.insert(u);
+        for (char v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<char> true_v_before {'a', 'b', 'c', 'd', 'e'};
+    std::set<std::pair<char, char>> true_e_before {
+        {'a', 'b'}, {'b', 'a'},
+        {'a', 'c'}, {'c', 'a'},
+        {'a', 'd'}, {'d', 'a'},
+        {'a', 'e'}, {'e', 'a'},
+        {'b', 'c'}, {'c', 'b'},
+        {'c', 'd'}, {'d', 'c'},
+        {'c', 'e'}, {'e', 'c'},
+        {'d', 'e'}, {'e', 'd'}
+    };
+
+    EXPECT_EQ(true_v_before, vertices);
+    EXPECT_EQ(true_e_before, edges);
+
+    g.remove_vertex('a');
+
+    vertices.clear();
+    edges.clear();
+
+    for (char u : g.vertices()) {
+        vertices.insert(u);
+        for (char v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<char> true_v_after {'b', 'c', 'd', 'e'};
+    std::set<std::pair<char, char>> true_e_after {
+        {'b', 'c'}, {'c', 'b'},
+        {'c', 'd'}, {'d', 'c'},
+        {'c', 'e'}, {'e', 'c'},
+        {'d', 'e'}, {'e', 'd'}
+    };
+
+    EXPECT_EQ(true_v_after, vertices);
+    EXPECT_EQ(true_e_after, edges);
+}
+
+TEST(GraphTest, RemoveLastVertexAndAssociatedEdges) {
+    rsp::Graph<char> g(false, {
+        {'b', {'c'}},
+        {'c', {'d', 'e'}},
+        {'d', {'e'}},
+        {'a', {'b', 'c', 'd', 'e'}}
+    });
+
+    std::set<char> vertices {};
+    std::set<std::pair<char, char>> edges {};
+
+    for (char u : g.vertices()) {
+        vertices.insert(u);
+        for (char v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<char> true_v_before {'a', 'b', 'c', 'd', 'e'};
+    std::set<std::pair<char, char>> true_e_before {
+        {'a', 'b'}, {'b', 'a'},
+        {'a', 'c'}, {'c', 'a'},
+        {'a', 'd'}, {'d', 'a'},
+        {'a', 'e'}, {'e', 'a'},
+        {'b', 'c'}, {'c', 'b'},
+        {'c', 'd'}, {'d', 'c'},
+        {'c', 'e'}, {'e', 'c'},
+        {'d', 'e'}, {'e', 'd'}
+    };
+
+    EXPECT_EQ(true_v_before, vertices);
+    EXPECT_EQ(true_e_before, edges);
+
+    g.remove_vertex('a');
+
+    vertices.clear();
+    edges.clear();
+
+    for (char u : g.vertices()) {
+        vertices.insert(u);
+        for (char v : g.unweighted_edges_from(u)) {
+            edges.insert({u, v});
+        }
+    }
+
+    std::set<char> true_v_after {'b', 'c', 'd', 'e'};
+    std::set<std::pair<char, char>> true_e_after {
+        {'b', 'c'}, {'c', 'b'},
+        {'c', 'd'}, {'d', 'c'},
+        {'c', 'e'}, {'e', 'c'},
+        {'d', 'e'}, {'e', 'd'}
+    };
+
+    EXPECT_EQ(true_v_after, vertices);
+    EXPECT_EQ(true_e_after, edges);
+}
