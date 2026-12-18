@@ -44,7 +44,7 @@ void breadth_first_search(
         state[u] = BfsTraversalState::Processed;
 
         for (auto& [v, w] : g.weighted_edges_from(u)) {
-            if (g.directed() || state[v] == BfsTraversalState::Undiscovered) {
+            if (g.directed() || state[v] != BfsTraversalState::Processed) {
                 process_edge(u, v, w);
             }
             if (state[v] == BfsTraversalState::Undiscovered) {
