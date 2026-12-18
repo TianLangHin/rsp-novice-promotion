@@ -225,6 +225,40 @@ TEST(ListTest, RemoveIfTesting) {
     EXPECT_EQ(values.back(), list.back());
 }
 
+TEST(ListTest, RemoveUntilEmpty) {
+    rsp::LinkedList<int> list {};
+
+    std::vector<int> values {1, 3, 5, 7, 9};
+    for (int value : values) {
+        list.push_back(value);
+    }
+    EXPECT_EQ(list.size(), values.size());
+
+    list.remove_if([](auto x) { return x % 2 == 1; });
+
+    EXPECT_EQ(list.size(), 0);
+    EXPECT_EQ(list.begin().ptr, nullptr);
+    EXPECT_EQ(list.rbegin().ptr, nullptr);
+}
+
+TEST(ListTest, RemoveItemOnceDespiteMultipleMatches) {
+    rsp::LinkedList<int> list {3, 1, 4, 1, 5, 9};
+    std::vector<int> values {3, 1, 4, 1, 5, 9};
+
+    EXPECT_EQ(list.size(), values.size());
+
+    list.remove_once(1);
+    values.erase(values.begin() + 1);
+
+    EXPECT_EQ(list.size(), values.size());
+
+    std::vector<int> actual_values {};
+    for (int element : list) {
+        actual_values.push_back(element);
+    }
+    EXPECT_EQ(actual_values, values);
+}
+
 TEST(ListTest, InitialiserList) {
     rsp::LinkedList<int> list {1, 2, 3, 4, 5};
     EXPECT_EQ(list.size(), 5);
@@ -255,4 +289,14 @@ TEST(ListTest, LinkedListReversal) {
         EXPECT_EQ(element, values[i++]);
     }
     EXPECT_EQ(i, values.size());
+}
+
+TEST(ListTest, LargeListDestruction) {
+    for (int i = 0; i < 3; ++i) {
+        rsp::LinkedList<int> list {};
+        for (int num = 0; num < 1000000; ++num) {
+            list.push_back(num);
+        }
+        EXPECT_EQ(list.size(), 1000000);
+    }
 }
