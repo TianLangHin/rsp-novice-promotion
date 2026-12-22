@@ -160,6 +160,12 @@ public:
 
     AVLTree(): root(nullptr), size_(0) {}
 
+    AVLTree(std::initializer_list<T> l) {
+        for (const T& element : l) {
+            insert(element);
+        }
+    }
+
     bool check_invariant() {
         return height_if_valid(root.get()) != -1;
     }

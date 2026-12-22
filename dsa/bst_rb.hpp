@@ -171,6 +171,12 @@ public:
 
     RedBlackTree(): root(nullptr), size_(0) {}
 
+    RedBlackTree(std::initializer_list<T> l) {
+        for (const T& element : l) {
+            insert(element);
+        }
+    }
+
     bool check_invariant() {
         return black_height_if_valid(root.get()) != -1;
     }
