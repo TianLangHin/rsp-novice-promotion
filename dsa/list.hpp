@@ -55,7 +55,7 @@ public:
             return *this;
         }
 
-        Iterator operator++(T) {
+        Iterator operator++(int) {
             auto tmp = *this;
             ++*this;
             return tmp;
@@ -67,7 +67,7 @@ public:
             return *this;
         }
 
-        Iterator operator--(T) {
+        Iterator operator--(int) {
             auto tmp = *this;
             --*this;
             return tmp;
