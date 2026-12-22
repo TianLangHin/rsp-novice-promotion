@@ -171,7 +171,7 @@ public:
 
     RedBlackTree(): root(nullptr), size_(0) {}
 
-    RedBlackTree(std::initializer_list<T> l) {
+    RedBlackTree(std::initializer_list<T> l): root(nullptr), size_(0) {
         for (const T& element : l) {
             insert(element);
         }

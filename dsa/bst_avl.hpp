@@ -160,7 +160,7 @@ public:
 
     AVLTree(): root(nullptr), size_(0) {}
 
-    AVLTree(std::initializer_list<T> l) {
+    AVLTree(std::initializer_list<T> l): root(nullptr), size_(0) {
         for (const T& element : l) {
             insert(element);
         }
