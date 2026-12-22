@@ -171,6 +171,38 @@ public:
 
     RedBlackTree(): root(nullptr), size_(0) {}
 
+    bool check_invariant() {
+        return black_height_if_valid(root.get()) != -1;
+    }
+
+    int black_height_if_valid(Node* node) {
+        if (node == nullptr) {
+            return 0;
+        }
+
+        int bh_left = black_height_if_valid(node->left.get());
+        if (bh_left == -1) {
+            return -1;
+        }
+
+        int bh_right = black_height_if_valid(node->right.get());
+        if (bh_right == -1) {
+            return -1;
+        }
+
+        if (bh_left != bh_right) {
+            return -1;
+        }
+
+        bool valid_colour = is_black(node)
+            || (is_black(node->left.get()) && is_black(node->right.get()));
+        if (!valid_colour) {
+            return -1;
+        }
+
+        return is_black(node) ? bh_left + 1 : bh_left;
+    }
+
     bool contains(const T& item) {
         return search_node(item) != nullptr;
     }

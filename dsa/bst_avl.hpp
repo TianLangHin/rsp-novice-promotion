@@ -160,6 +160,35 @@ public:
 
     AVLTree(): root(nullptr), size_(0) {}
 
+    bool check_invariant() {
+        return height_if_valid(root.get()) != -1;
+    }
+
+    int height_if_valid(Node* node) {
+        if (node == nullptr) {
+            return 0;
+        }
+
+        int height_left = height_if_valid(node->left.get());
+        if (height_left == -1) {
+            return -1;
+        }
+
+        int height_right = height_if_valid(node->right.get());
+        if (height_right == -1) {
+            return -1;
+        }
+
+        bool correct_bf = node->balance_factor == height_right - height_left;
+        bool balanced = std::abs(node->balance_factor) <= 1;
+
+        if (!correct_bf || !balanced) {
+            return -1;
+        }
+
+        return 1 + std::max(height_left, height_right);
+    }
+
     bool contains(const T& item) {
         return search_node(item) != nullptr;
     }
