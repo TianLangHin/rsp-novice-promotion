@@ -2,7 +2,8 @@
 
 The five implementation tasks required are mapped to the following folders:
 * `dsa/bfs.hpp`: Breadth-First Search
-* `dsa/bst.hpp`: Binary Search Tree
+* `dsa/bsl_avl.hpp`: Binary Search Tree (AVL Tree)
+* `dsa/bsl_rb.hpp`: Binary Search Tree (Red-Black Tree)
 * `dsa/dfs.hpp`: Depth-First Search
 * `dsa/graph.hpp`: Graph (using adjacency list)
 * `dsa/list.hpp`: Linked List
